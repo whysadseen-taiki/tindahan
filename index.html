@@ -3185,6 +3185,8 @@ $('#restoreFile').addEventListener('change',e=>{
 /* Paste your Firebase web app settings here (Firebase console > Project settings > Your apps). */
 const FIREBASE_CONFIG={apiKey:'AIzaSyB4mJ0K2iguvICB7sDbhxNrtmC-BQefeO4',authDomain:'sari-sari-tracker-505e3.firebaseapp.com',projectId:'sari-sari-tracker-505e3',appId:'1:398397431029:web:8fcd4bed1403e4556ef9bc'};
 const ACCT_KEY='sarisari.account';
+/* set to true after the Facebook app is published */
+const FACEBOOK_ON=false;
 const PROV={'google.com':'Google','facebook.com':'Facebook'};
 let acct={};try{acct=JSON.parse(localStorage.getItem(ACCT_KEY))||{};}catch(e){}
 let fb=null,fbLoading=null,pushTimer=null,syncing=false,syncPaused=false,syncNote='';
@@ -3300,7 +3302,7 @@ function showGate(){
   closeGate();
   const g=document.createElement('div');g.id='gate';
   g.innerHTML='<div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gate-h"><div style="font-size:44px">🏪</div><h2 id="gate-h" style="margin:6px 0">Sign in to start</h2><p class="muted" style="margin:0 0 8px">Sign in to save your store online. If you delete the app and install it again, log in with the same account to get it back.</p>'+
-    '<button class="btn google" data-p="google.com"><b style="color:#4285F4">G</b>&nbsp; Continue with Google</button><button class="btn fb" data-p="facebook.com"><b>f</b>&nbsp; Continue with Facebook</button><button class="btn ghost" data-p="guest">Continue as Guest</button>'+
+    '<button class="btn google" data-p="google.com"><b style="color:#4285F4">G</b>&nbsp; Continue with Google</button>'+(FACEBOOK_ON?'<button class="btn fb" data-p="facebook.com"><b>f</b>&nbsp; Continue with Facebook</button>':'')+'<button class="btn ghost" data-p="guest">Continue as Guest</button>'+
     '<p class="muted" style="font-size:13px;margin:10px 0 0">Guest data stays only on this phone. You can bind an account later in ⚙️ Tools.</p><p class="gate-msg" role="alert"></p></div>';
   document.body.appendChild(g);
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
@@ -3318,7 +3320,7 @@ function acctPanel(){
   const btn=id=>have.indexOf(id)>=0?'<span class="muted">✔ '+PROV[id]+' bound</span>':'<button class="btn '+(id==='google.com'?'google':'fb')+'" data-bind="'+id+'">Bind '+PROV[id]+'</button>';
   return '<div class="panel" id="acct-panel" style="margin-bottom:16px"><b>👤 Account binding</b><p class="muted" style="margin:6px 0 10px">'+
     (on?'Signed in as <b>'+esc(acct.name)+'</b>. '+(syncNote?esc(syncNote):acct.at?'Saved online at '+timeStr(acct.at)+'.':'Not saved online yet.'):'You are a <b>Guest</b>. Your data is only on this phone. Bind an account so you do not lose it.')+
-    '</p><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">'+btn('google.com')+btn('facebook.com')+
+    '</p><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">'+btn('google.com')+(FACEBOOK_ON||have.indexOf('facebook.com')>=0?btn('facebook.com'):'')+
     (on?'<button class="btn" data-bind="sync">Save now</button><button class="btn ghost" data-bind="out">Sign out</button>':'')+'</div></div>';
 }
 function forgetAccount(){
